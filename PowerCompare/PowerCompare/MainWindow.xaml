@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:powerCompare="clr-namespace:PowerCompare"
         mc:Ignorable="d"
         Title="Power Compare" Height="540" Width="1280"
         Background="#121212"> <!-- Set dark background for the window -->
@@ -94,9 +95,9 @@
 
     <!-- Slider: Stretch horizontally across the window -->
     <Slider Name="SliderPower"
-            Minimum="100000"
-            Maximum="1000000"
-            TickFrequency="1000"
+            Minimum="{Binding MinPower}"
+            Maximum="{Binding MaxPower}"
+            TickFrequency="{Binding PowerIncrement}"
             IsSnapToTickEnabled="True"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Top"
@@ -192,9 +193,9 @@
                Grid.ColumnSpan="3"/>
     
     <Slider Name="SliderAttackerPower"
-            Minimum="100000"
-            Maximum="1000000"
-            TickFrequency="1000"
+            Minimum="{Binding MinPower}"
+            Maximum="{Binding MaxPower}"
+            TickFrequency="{Binding PowerIncrement}"
             IsSnapToTickEnabled="True"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Top"
@@ -215,9 +216,9 @@
                Grid.Column="2"/>
     
     <Slider Name="SliderDefenderPower"
-            Minimum="100000"
-            Maximum="1000000"
-            TickFrequency="1000"
+            Minimum="{Binding MinPower}"
+            Maximum="{Binding MaxPower}"
+            TickFrequency="{Binding PowerIncrement}"
             IsSnapToTickEnabled="True"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Top"

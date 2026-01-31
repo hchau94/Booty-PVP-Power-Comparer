@@ -5,6 +5,11 @@ namespace PowerCompare;
 
 public partial class MainWindow : Window
 {
+    public int MinPower { get; } = 10000;
+    public int MaxPower { get; }  = 5000000;
+    public int PowerIncrement { get; }  = 10000;
+    private int StartingPower { get; } = 1000000;
+    
     private readonly string _youIfText = "If your power is:";
     private readonly string _themIfText = "If their power is:";
     private readonly string _youLowerThenText = "Then they need to cook a team of at least this power to attack you:";
@@ -15,6 +20,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        
+        DataContext = this;
 
         LabelSelectedPowerL.Text = _youIfText;
         LabelSelectedPowerR.Text = _themIfText;
@@ -27,9 +34,9 @@ public partial class MainWindow : Window
         SliderAttackerPower.ValueChanged += SliderAttackerPower_ValueChanged;
         SliderDefenderPower.ValueChanged += SliderDefenderPower_ValueChanged;
 
-        SliderPower.Value = 200000;
-        SliderAttackerPower.Value = 200000;
-        SliderDefenderPower.Value = 200000;
+        SliderPower.Value = StartingPower;
+        SliderAttackerPower.Value = StartingPower;
+        SliderDefenderPower.Value = StartingPower;
     }
 
     private void SliderPower_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
